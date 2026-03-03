@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Jokes API</title>
+    <style>
+        div{
+            border:5px rgb(51, 61, 130) solid;
+            margin-bottom: 20px;
+            background-color: rgb(219, 213, 213);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Jokes</h1>
+    Vraag (Joke)
+    <div id="joke">
+    </div>
+    Antwoord: 
+    <div id="answer">
+
+    </div>           
+    <button id="nieuw" onclick="refreshPagina()">Nieuwe Joke</button>
+
+    <script>
+
+            const jokesURL = "https://official-joke-api.appspot.com/random_joke"
+
+
+            fetch(jokesURL)
+            .then(response => {
+                if (!response.ok) {
+                throw new Error('Fout: ' + response.status);
+                }
+                return response.json();  // Het antwoord wordt omgezet naar JSON
+            })
+            .then(data => {
+             //   console.log('Joke:', data);  // toon data
+              //   document.write(JSON.stringify(data));
+                let joke = data.setup;
+                let answer =data.punchline; 
+                document.getElementById("joke").innerHTML+=joke;
+                document.getElementById("answer").innerHTML+=answer;            })
+            .catch(error => {
+                console.error('Er is een probleem met de fetch:', error);
+            });
+
+            function refreshPagina(){
+                location.reload(true);
+            }
+
+    </script>
+    
+</body>
+</html>
